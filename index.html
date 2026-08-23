@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sharumathi M - Data Analyst Portfolio" />
+  <title>Sharumathi M | Data Analyst Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            ink: "#050816",
+            panel: "#0b1022",
+            violet: "#7c3aed",
+            neon: "#8b5cf6",
+            cyanx: "#22d3ee"
+          },
+          boxShadow: {
+            glow: "0 0 35px rgba(124,58,237,.28)",
+            card: "0 20px 60px rgba(0,0,0,.35)"
+          },
+          backgroundImage: {
+            "hero-grid": "linear-gradient(rgba(139,92,246,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(139,92,246,.08) 1px, transparent 1px)"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124,58,237,.16), transparent 28%),
+        radial-gradient(circle at 85% 25%, rgba(34,211,238,.10), transparent 25%),
+        #050816;
+    }
+    .glass {
+      background: rgba(11,16,34,.68);
+      border: 1px solid rgba(139,92,246,.20);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #a78bfa, #8b5cf6, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .gradient-border {
+      position: relative;
+      overflow: hidden;
+    }
+    .gradient-border::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(139,92,246,.8), rgba(34,211,238,.35), transparent 65%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .orb { filter: blur(1px); }
+    .skill-bar {
+      background: linear-gradient(90deg, #7c3aed, #8b5cf6, #22d3ee);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all .75s ease;
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .typing::after {
+      content: "|";
+      margin-left: 4px;
+      animation: blink .8s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+    .float { animation: float 5s ease-in-out infinite; }
+    .project-card { transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(139,92,246,.65);
+      box-shadow: 0 20px 60px rgba(124,58,237,.18);
+    }
+  </style>
+</head>
+
+<body class="text-white selection:bg-violet-500/40">
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50">
+    <nav class="glass border-x-0 border-t-0">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+        <a href="#home" class="flex items-center gap-3 font-bold text-lg">
+          <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 grid place-items-center shadow-glow">
+            <span class="font-black">&lt;/&gt;</span>
+          </span>
+          <span>Data<span class="gradient-text">Craft</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+          <a class="hover:text-white transition" href="#home">Home</a>
+          <a class="hover:text-white transition" href="#about">About</a>
+          <a class="hover:text-white transition" href="#skills">Skills</a>
+          <a class="hover:text-white transition" href="#experience">Experience</a>
+          <a class="hover:text-white transition" href="#projects">Projects</a>
+          <a class="hover:text-white transition" href="#contact">Contact</a>
+        </div>
+
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-500 hover:scale-105 transition shadow-glow text-sm font-semibold">
+          Hire Me <span>↗</span>
+        </a>
+
+        <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-white/10" aria-label="Open menu">☰</button>
+      </div>
+
+      <div id="mobileMenu" class="hidden md:hidden px-5 pb-5">
+        <div class="glass rounded-2xl p-4 flex flex-col gap-4 text-slate-300">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+
+    <!-- HERO -->
+    <section class="relative min-h-screen pt-28 overflow-hidden">
+      <div class="absolute inset-0 bg-hero-grid bg-[size:48px_48px] opacity-30"></div>
+      <div class="absolute -top-20 -left-20 w-72 h-72 bg-violet-600/20 rounded-full blur-3xl orb"></div>
+      <div class="absolute top-40 -right-20 w-80 h-80 bg-cyan-400/10 rounded-full blur-3xl orb"></div>
+
+      <div class="relative max-w-6xl mx-auto px-5 lg:px-8 min-h-[calc(100vh-7rem)] grid lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal">
+          <span class="inline-flex px-4 py-2 rounded-full bg-violet-500/10 border border-violet-400/20 text-violet-300 text-xs font-semibold tracking-wider">
+            I'M A DATA ANALYST
+          </span>
+
+          <h1 class="mt-6 text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.02]">
+            Hi, I'm <span class="gradient-text">Sharumathi</span>
+          </h1>
+
+          <h2 class="mt-5 text-2xl sm:text-3xl font-bold text-slate-100">
+            I turn data into <span class="text-violet-300 typing" id="typing"></span>
+          </h2>
+
+          <p class="mt-6 max-w-xl text-slate-400 leading-7">
+            Motivated and detail-oriented aspiring Data Analyst with hands-on knowledge of
+            Excel, SQL, Power BI, Tableau, and Python. I enjoy transforming raw data into
+            meaningful insights and interactive dashboards.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-500 font-semibold shadow-glow hover:scale-105 transition">
+              View My Work ↗
+            </a>
+            <a href="#contact" class="px-6 py-3.5 rounded-xl border border-slate-600 bg-white/5 hover:bg-white/10 font-semibold transition">
+              Contact Me ↓
+            </a>
+          </div>
+
+          <div class="mt-10">
+            <p class="text-xs uppercase tracking-[.25em] text-slate-500 mb-4">Technologies I Work With</p>
+            <div class="flex flex-wrap gap-3">
+              <span class="tech">Excel</span>
+              <span class="tech">SQL</span>
+              <span class="tech">Power BI</span>
+              <span class="tech">Tableau</span>
+              <span class="tech">Python</span>
+              <span class="tech">Pandas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERO VISUAL -->
+        <div class="relative flex justify-center reveal">
+          <div class="absolute w-80 h-80 sm:w-[430px] sm:h-[430px] rounded-full bg-gradient-to-br from-violet-600/70 via-indigo-500/30 to-cyan-400/20 blur-sm"></div>
+          <div class="absolute w-72 h-72 sm:w-[380px] sm:h-[380px] rounded-full border border-violet-300/20"></div>
+
+          <div class="relative w-72 h-72 sm:w-[380px] sm:h-[380px] rounded-full bg-gradient-to-br from-violet-500/30 to-slate-950 border border-violet-400/30 shadow-glow grid place-items-center float overflow-hidden">
+            <div class="absolute inset-3 rounded-full overflow-hidden border-2 border-violet-300/30 bg-slate-950">
+              <img src="profile.jpg" alt="Sharumathi M - Data Analyst" class="w-full h-full object-cover object-top scale-[1.03]" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-violet-500/10"></div>
+            </div>
+            <div class="absolute bottom-5 left-1/2 -translate-x-1/2 glass rounded-xl px-5 py-2.5 text-center min-w-[190px]">
+              <p class="font-bold text-base">Sharumathi M</p>
+              <p class="text-violet-200 text-xs mt-0.5">Data Analyst</p>
+            </div>
+          </div>   
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 border-t border-white/5">
+            
+      
+      
+      
+      
+      <p class="mt-6 text-slate-400 leading-8">
+              I am an aspiring Data Analyst focused on data analysis, visualization,
+              dashboard creation, and problem solving. My goal is to transform complex
+              datasets into clear business insights that support better decisions.
+            </p>
+            <p class="mt-4 text-slate-400 leading-8">
+              I have worked with Excel, SQL, Power BI, Tableau, and Python, and completed
+              a Data Analyst internship where I practiced data cleaning, analysis,
+              reporting, and dashboard development.
+            </p>
+
+            <a href="#experience" class="inline-flex mt-7 px-5 py-3 rounded-xl border border-slate-600 hover:border-violet-400 hover:bg-violet-500/10 transition">
+              Explore My Experience →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 reveal">
+            <div class="stat-card"><span>🎓</span><strong>8.54</strong><small>CGPA</small></div>
+            <div class="stat-card"><span>💼</span><strong>6</strong><small>Months Internship</small></div>
+            <div class="stat-card"><span>📊</span><strong>2+</strong><small>Featured Projects</small></div>
+            <div class="stat-card"><span>🚀</span><strong>2026</strong><small>Graduate</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-24 bg-white/[.015] border-y border-white/5">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8">
+        <div class="text-center reveal">
+          <p class="section-kicker">MY SKILLS</p>
+          <h2 class="section-title">Technologies I <span class="gradient-text">Work With</span></h2>
+          <p class="mt-4 text-slate-500">A practical toolkit for analysis, visualization, and business intelligence.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-12">
+          <div class="skill-card reveal"><div class="skill-head"><span>▣ Excel</span><b>95%</b></div><div class="track"><div class="fill" style="width:95%"></div></div><p>Pivot Tables, XLOOKUP, INDEX/MATCH, formulas, charts</p></div>
+          <div class="skill-card reveal"><div class="skill-head"><span>◈ SQL</span><b>90%</b></div><div class="track"><div class="fill" style="width:90%"></div></div><p>Joins, CTEs, subqueries, CASE, windows, procedures</p></div>
+          <div class="skill-card reveal"><div class="skill-head"><span>◉ Power BI</span><b>88%</b></div><div class="track"><div class="fill" style="width:88%"></div></div><p>Power Query, DAX, modeling, measures, dashboards</p></div>
+          <div class="skill-card reveal"><div class="skill-head"><span>▦ Tableau</span><b>85%</b></div><div class="track"><div class="fill" style="width:85%"></div></div><p>Filters, calculated fields, parameters, actions, storytelling</p></div>
+          <div class="skill-card reveal"><div class="skill-head"><span>🐍 Python</span><b>82%</b></div><div class="track"><div class="fill" style="width:82%"></div></div><p>Functions, OOP, file handling, exceptions, analysis</p></div>
+          <div class="skill-card reveal"><div class="skill-head"><span>📦 Pandas</span><b>80%</b></div><div class="track"><div class="fill" style="width:80%"></div></div><p>Data cleaning, transformation, analysis and preparation</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="py-24">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8">
+        <div class="reveal">
+          <p class="section-kicker">EXPERIENCE</p>
+          <h2 class="section-title">Where I <span class="gradient-text">Built My Skills</span></h2>
+        </div>
+
+        <div class="mt-12 relative">
+          <div class="absolute left-5 top-0 bottom-0 w-px bg-gradient-to-b from-violet-500 via-cyan-400/40 to-transparent"></div>
+          <div class="relative pl-14 reveal">
+            <div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-violet-600 grid place-items-center shadow-glow">💼</div>
+            <div class="gradient-border glass rounded-3xl p-7">
+              <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                <div>
+                  <p class="text-violet-300 text-sm font-semibold">DATA ANALYST INTERN</p>
+                  <h3 class="text-2xl font-bold mt-1">Besant Technologies</h3>
+                </div>
+                <span class="px-4 py-2 rounded-full bg-white/5 text-slate-300 text-sm w-fit">6 Months</span>
+              </div>
+
+              <ul class="mt-7 grid md:grid-cols-2 gap-4 text-slate-400">
+                <li class="flex gap-3"><span class="text-cyan-300">✦</span>Collected, cleaned, and analyzed data using Excel, SQL, Power BI, Tableau and Python.</li>
+                <li class="flex gap-3"><span class="text-cyan-300">✦</span>Created dashboards and reports to identify trends and generate meaningful business insights.</li>
+                <li class="flex gap-3"><span class="text-cyan-300">✦</span>Worked with data preparation and transformation for analytical reporting.</li>
+                <li class="flex gap-3"><span class="text-cyan-300">✦</span>Focused on turning raw data into clear, decision-ready visualizations.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-24 bg-white/[.015] border-y border-white/5">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8">
+        <div class="text-center reveal">
+          <p class="section-kicker">FEATURED PROJECTS</p>
+          <h2 class="section-title">Some of My <span class="gradient-text">Recent Work</span></h2>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6 mt-12">
+          <article class="project-card gradient-border glass rounded-3xl overflow-hidden reveal">
+            <div class="h-52 bg-gradient-to-br from-violet-900/80 via-indigo-950 to-slate-950 p-6 relative">
+              <div class="absolute inset-0 opacity-30 bg-hero-grid bg-[size:28px_28px]"></div>
+              <div class="relative h-full flex items-end">
+                <div>
+                  <span class="text-xs text-violet-300 font-bold">01</span>
+                  <h3 class="text-2xl font-bold mt-2">Sales Analysis Dashboard</h3>
+                </div>
+              </div>
+              <div class="absolute right-7 top-7 w-24 h-24 rounded-2xl bg-violet-500/20 border border-violet-300/20 rotate-6 grid place-items-center text-4xl">📈</div>
+            </div>
+            <div class="p-7">
+              <p class="text-slate-400 leading-7">Interactive Excel dashboard to analyze sales, profit, orders, and quantity using Pivot Tables, formulas, KPIs, and charts.</p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="tag">Excel</span><span class="tag">Pivot Tables</span><span class="tag">KPIs</span><span class="tag">Charts</span>
+              </div>
+              <a href="https://github.com/sharumathi2118/Sales-Analysis-Dashboard" class="inline-flex mt-6 text-violet-300 font-semibold hover:text-cyan-300 transition">View Project ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card gradient-border glass rounded-3xl overflow-hidden reveal">
+            <div class="h-52 bg-gradient-to-br from-cyan-900/40 via-slate-950 to-violet-950 p-6 relative">
+              <div class="absolute inset-0 opacity-30 bg-hero-grid bg-[size:28px_28px]"></div>
+              <div class="relative h-full flex items-end">
+                <div>
+                  <span class="text-xs text-cyan-300 font-bold">02</span>
+                  <h3 class="text-2xl font-bold mt-2">Business 360° Performance Intelligence</h3>
+                </div>
+              </div>
+              <div class="absolute right-7 top-7 w-24 h-24 rounded-2xl bg-cyan-400/10 border border-cyan-300/20 -rotate-6 grid place-items-center text-4xl">📊</div>
+            </div>
+            <div class="p-7">
+              <p class="text-slate-400 leading-7">Interactive Power BI dashboard to monitor business performance with KPI cards, charts, slicers, and multi-dimensional analysis.</p>
+              <div class="flex flex-wrap gap-2 mt-5">
+                <span class="tag">Excel</span><span class="tag">Pivot Tables</span><span class="tag">KPIs</span><span class="tag">Charts</span>
+              </div>
+              <a href="https://github.com/sharumathi2118/Business-360-Performance-Intelligence-Dashboard" class="inline-flex mt-6 text-violet-300 font-semibold hover:text-cyan-300 transition">View Project ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="py-24">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8">
+        <div class="reveal">
+          <p class="section-kicker">EDUCATION</p>
+          <h2 class="section-title">My <span class="gradient-text">Academic Journey</span></h2>
+        </div>
+
+        <div class="mt-10 glass rounded-3xl p-7 md:p-9 gradient-border reveal">
+          <div class="flex flex-col md:flex-row gap-6 items-start">
+            <div class="w-14 h-14 rounded-2xl bg-violet-500/15 border border-violet-400/20 grid place-items-center text-2xl">🎓</div>
+            <div class="flex-1">
+              <p class="text-violet-300 text-sm font-semibold">BACHELOR OF ENGINEERING</p>
+              <h3 class="text-2xl font-bold mt-1">Adhi College of Engineering and Technology</h3>
+              <p class="text-slate-400 mt-2">Computer Science and Engineering • Kanchipuram</p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <span class="tag">CGPA: 8.54</span>
+                <span class="tag">Pass Out: 2026</span>
+                <span class="tag">HSC: 75%</span>
+                <span class="tag">SSLC: 80%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / CONTACT -->
+    <section id="contact" class="py-24 border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-8 items-stretch">
+          <div class="reveal">
+            <p class="section-kicker">LET'S WORK TOGETHER</p>
+            <h2 class="text-4xl md:text-5xl font-black leading-tight">Have a project <span class="gradient-text">in mind?</span></h2>
+            <p class="mt-6 text-slate-400 leading-8">
+              I'm open to entry-level Data Analyst opportunities, internships, and projects.
+              Let's create something meaningful from data.
+            </p>
+
+            <div class="mt-8 space-y-4">
+              <a class="contact-item" href="tel:+919344597751"><span>📞</span><span>+91 93445 97751</span></a>
+              <a class="contact-item" href="mailto:sharumathi2118@gmail.com"><span>✉️</span><span>sharumathi2118@gmail.com.com</span></a>
+              <div class="contact-item"><span>📍</span><span>Chennai, India</span></div>
+            </div>
+          </div>
+
+          <div class="gradient-border glass rounded-3xl p-7 reveal">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-400 grid place-items-center">✦</div>
+              <div>
+                <p class="text-xs text-slate-500">CONNECT WITH ME</p>
+                <h3 class="text-xl font-bold">Let's talk about data</h3>
+              </div>
+            </div>
+
+            <!-- Replace these placeholder URLs with the user's actual LinkedIn/GitHub URLs later. -->
+            <div class="grid sm:grid-cols-2 gap-4 mt-7">
+              <a href="https://www.linkedin.com/in/m-sharumathi/" target="_blank" rel="noopener" class="social-card">
+                <span class="text-2xl">in</span><span><b>LinkedIn</b><small>Professional profile</small></span><span>↗</span>
+              </a>
+              <a href="https://github.com/sharumathi2118" target="_blank" rel="noopener" class="social-card">
+                <span class="text-2xl">⌘</span><span><b>GitHub</b><small>Projects & code</small></span><span>↗</span>
+              </a>
+            </div>
+
+            <div class="mt-6 p-5 rounded-2xl bg-violet-500/10 border border-violet-400/15">
+              <p class="text-sm text-slate-300">💡 Tip: Update the LinkedIn, GitHub, email, and project links in <code class="text-violet-300">index.html</code> before publishing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>v
+
+  <footer class="border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-5 lg:px-8 py-7 flex flex-col md:flex-row justify-between items-center gap-3 text-sm text-slate-500">
+      <p>© <span id="year"></span> Sharumathi M. All rights reserved.</p>
+      <p>Designed with <span class="text-violet-400">♥</span> • Built with HTML + Tailwind CSS</p>
+    </div>
+  </footer>
+
+  <script>
+    const style = document.createElement("style");
+    style.textContent = `
+      .section-kicker{color:#a78bfa;font-size:.72rem;font-weight:800;letter-spacing:.25em}
+      .section-title{margin-top:.7rem;font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.15}
+      .tech{padding:.65rem .9rem;border-radius:.8rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);font-size:.82rem;color:#cbd5e1}
+      .stat-card{padding:1.4rem;border-radius:1.25rem;border:1px solid rgba(139,92,246,.16);background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:.35rem}
+      .stat-card span{font-size:1.4rem}.stat-card strong{font-size:2rem}.stat-card small{color:#64748b}
+      .skill-card{padding:1.4rem;border-radius:1.25rem;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+      .skill-head{display:flex;justify-content:space-between;gap:1rem;font-weight:700}.skill-head b{color:#a78bfa;font-size:.8rem}
+      .track{height:.5rem;background:#111827;border-radius:99px;margin-top:.9rem;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#8b5cf6,#22d3ee)}
+      .skill-card p{margin-top:.8rem;color:#64748b;font-size:.78rem;line-height:1.5}
+      .tag{display:inline-flex;padding:.45rem .7rem;border-radius:.65rem;background:rgba(139,92,246,.09);border:1px solid rgba(139,92,246,.15);color:#c4b5fd;font-size:.75rem}
+      .contact-item{display:flex;align-items:center;gap:.8rem;padding:1rem;border-radius:1rem;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.025);color:#cbd5e1}
+      .contact-item:hover{border-color:rgba(139,92,246,.45);background:rgba(139,92,246,.06)}
+      .social-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem;padding:1rem;border-radius:1rem;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
+      .social-card:hover{background:rgba(139,92,246,.08);border-color:rgba(139,92,246,.35)}
+      .social-card b{display:block}.social-card small{display:block;color:#64748b;margin-top:.15rem}
+    `;
+    document.head.appendChild(style);
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    document.querySelectorAll("#mobileMenu a").forEach(a => a.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+    // Typing effect
+    const words = ["meaningful insights.", "interactive dashboards.", "business decisions.", "clear stories."];
+    let wi = 0, ci = 0, deleting = false;
+    const typing = document.getElementById("typing");
+    function typeLoop() {
+      const word = words[wi];
+      typing.textContent = deleting ? word.substring(0, ci--) : word.substring(0, ci++);
+      if (!deleting && ci > word.length) { deleting = true; setTimeout(typeLoop, 1300); return; }
+      if (deleting && ci < 0) { deleting = false; wi = (wi + 1) % words.length; ci = 0; }
+      setTimeout(typeLoop, deleting ? 45 : 75);
+    }
+    typeLoop();
+
+    // Reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: .12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
